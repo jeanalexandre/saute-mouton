@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette : Counter</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px; background: #fff; color: #222; font-family: system-ui, sans-serif; }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  p.note { margin: 0 0 24px; color: #555; font-size: 14px; max-width: 70ch; }
+  .states { display: flex; flex-wrap: wrap; gap: 24px; }
+  figure { margin: 0; }
+  figcaption { font-size: 14px; margin-bottom: 8px; }
+  figcaption b { display: block; }
+  figcaption span { color: #555; }
+
+  :root {
+    --surface: #EAF4FB; --ground: #7DB46C; --ink: #1F2A37; --muted: #5B6776;
+    --brand: #2F6B3A; --on-brand: #FFFFFF; --border: #6F8496;
+    --sheep-wool: #FFFFFF; --sheep-skin: #2B2F36;
+    --radius: 999px; --font: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, sans-serif;
+  }
+  .screen { position: relative; width: 360px; height: 480px; overflow: hidden; background: var(--surface); border: 1px solid #999; font-family: var(--font); color: var(--ink); }
+  .stage { position: absolute; left: 0; right: 0; top: 0; height: 270px; border-bottom: 12px solid var(--ground); }
+  .count { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; font-size: 96px; line-height: .85; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .controls { position: absolute; left: 0; right: 0; top: 306px; display: flex; justify-content: center; align-items: center; gap: 16px; }
+  button { font: inherit; cursor: pointer; }
+  .increment { width: 120px; height: 72px; font-size: 40px; font-weight: 800; border: 0; border-radius: var(--radius); background: var(--brand); color: var(--on-brand); }
+  .reset { height: 44px; padding: 0 18px; font-size: 15px; border: 1.5px solid var(--border); border-radius: var(--radius); background: transparent; color: var(--ink); }
+  button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .hint { position: absolute; left: 0; right: 0; top: 400px; text-align: center; font-size: 13px; color: var(--muted); }
+  kbd { font: inherit; border: 1px solid var(--border); border-radius: 6px; padding: 1px 6px; }
+
+  .sheep { position: absolute; left: 0; bottom: 0; width: 64px; height: 48px; }
+  .sheep svg { display: block; width: 64px; height: 48px; }
+  .wool { fill: var(--sheep-wool); stroke: var(--sheep-skin); stroke-width: 1.5; }
+  .skin { fill: var(--sheep-skin); }
+
+  .running .sheep { animation: run 1.8s linear infinite; }
+  .running .sheep svg { animation: hop 1.8s linear infinite; }
+  .running .sheep:nth-child(2), .running .sheep:nth-child(2) svg { animation-delay: -.6s; }
+  .running .sheep:nth-child(3), .running .sheep:nth-child(3) svg { animation-delay: -1.2s; }
+  @keyframes run { from { transform: translateX(-70px); } to { transform: translateX(370px); } }
+  @keyframes hop {
+    0%, 22% { transform: translateY(0) rotate(0); animation-timing-function: ease-out; }
+    36% { transform: translateY(-120px) rotate(-14deg); }
+    50% { transform: translateY(-150px) rotate(0); animation-timing-function: ease-in; }
+    64% { transform: translateY(-120px) rotate(14deg); }
+    78%, 100% { transform: translateY(0) rotate(0); }
+  }
+  .reduced .sheep { left: 148px; bottom: 108px; opacity: .55; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="sheep" viewBox="0 0 64 48">
+    <rect class="skin" x="19" y="32" width="4" height="14" rx="2"/>
+    <rect class="skin" x="26" y="32" width="4" height="14" rx="2"/>
+    <rect class="skin" x="37" y="32" width="4" height="14" rx="2"/>
+    <rect class="skin" x="44" y="32" width="4" height="14" rx="2"/>
+    <circle class="wool" cx="20" cy="24" r="11"/>
+    <circle class="wool" cx="44" cy="24" r="11"/>
+    <circle class="wool" cx="32" cy="18" r="12"/>
+    <circle class="wool" cx="32" cy="28" r="11"/>
+    <ellipse class="skin" cx="54" cy="20" rx="7" ry="8"/>
+    <ellipse class="skin" cx="48" cy="13" rx="4" ry="2.5" transform="rotate(-25 48 13)"/>
+    <circle cx="56" cy="18" r="1.5" fill="#fff"/>
+  </symbol>
+</svg>
+
+<h1>Écran Counter</h1>
+<p class="note">Direction « pré » appliquée. Le chiffre est posé sur une ligne de sol ; les moutons courent sur cette ligne et sautent par-dessus le chiffre. Les boutons sont sous le sol, hors trajectoire.</p>
+
+<div class="states">
+  <figure>
+    <figcaption><b>Initial</b><span>Compteur à 0, aucun mouton.</span></figcaption>
+    <div class="screen">
+      <div class="stage"><div class="count">0</div></div>
+      <div class="controls"><button class="increment" aria-label="Ajouter un mouton">+</button><button class="reset">Remettre à zéro</button></div>
+      <div class="hint"><kbd>Espace</kbd> ajoute un mouton</div>
+    </div>
+  </figure>
+
+  <figure>
+    <figcaption><b>Sauts en cours</b><span>Trois clics rapprochés : le chiffre est déjà à 12, trois moutons à la file.</span></figcaption>
+    <div class="screen">
+      <div class="stage running">
+        <div class="sheep"><svg><use href="#sheep"/></svg></div>
+        <div class="sheep"><svg><use href="#sheep"/></svg></div>
+        <div class="sheep"><svg><use href="#sheep"/></svg></div>
+        <div class="count">12</div>
+      </div>
+      <div class="controls"><button class="increment" aria-label="Ajouter un mouton">+</button><button class="reset">Remettre à zéro</button></div>
+      <div class="hint"><kbd>Espace</kbd> ajoute un mouton</div>
+    </div>
+  </figure>
+
+  <figure>
+    <figcaption><b>Animations réduites</b><span>Le mouton apparaît au-dessus du chiffre puis s'efface, sans déplacement.</span></figcaption>
+    <div class="screen">
+      <div class="stage reduced">
+        <div class="sheep"><svg><use href="#sheep"/></svg></div>
+        <div class="count">13</div>
+      </div>
+      <div class="controls"><button class="increment" aria-label="Ajouter un mouton">+</button><button class="reset">Remettre à zéro</button></div>
+      <div class="hint"><kbd>Espace</kbd> ajoute un mouton</div>
+    </div>
+  </figure>
+</div>
+</body>
+</html>
