@@ -41,9 +41,8 @@ Paquet unique à la racine, pas de workspaces.
 ```
 index.html            page unique
 src/
-  main.ts             branchement du DOM et des événements
+  main.ts             branchement du DOM et des événements, moutons
   counter.ts          état du compteur, sans DOM
-  sheep.ts            création, animation et retrait d'un mouton
   styles/tokens.css   tokens de docs/ux.md
   styles/app.css      mise en page et animations
   *.test.ts           tests unitaires, à côté du code
