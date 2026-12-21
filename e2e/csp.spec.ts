@@ -32,6 +32,8 @@ test('the page loads under the nginx CSP without any violation', async ({
   });
 
   await page.goto('/');
-  await expect(page.getByText('Hello world')).toBeVisible();
+  await expect(page.getByTestId('count')).toHaveText('0');
+  await page.getByTestId('increment').click();
+  await expect(page.getByTestId('count')).toHaveText('1');
   expect(problems).toEqual([]);
 });
