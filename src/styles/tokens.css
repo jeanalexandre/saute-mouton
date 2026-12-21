@@ -1,0 +1,14 @@
+:root {
+  --surface: #eaf4fb;
+  --ground: #7db46c;
+  --ink: #1f2a37;
+  --muted: #5b6776;
+  --brand: #2f6b3a;
+  --on-brand: #ffffff;
+  --border: #6f8496;
+  --sheep-wool: #ffffff;
+  --sheep-skin: #2b2f36;
+
+  --radius: 999px;
+  --font: ui-rounded, 'SF Pro Rounded', 'Nunito', system-ui, sans-serif;
+}
