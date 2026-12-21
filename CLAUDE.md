@@ -9,7 +9,7 @@ Compteur de moutons dans une page web : un bouton `+`, un bouton reset, un mouto
 - `docs/stack.md` : choix techniques, structure, livraison, règle d'ajout de dépendance.
 
 ## État du dépôt
-Le socle n'est pas livré : pas encore de `package.json`. Les commandes ci-dessous décrivent la cible ; l'issue de socle crée les scripts sous ces noms exacts.
+Le socle est livré : `package.json` et les scripts ci-dessous existent sous ces noms exacts.
 
 ## Commandes de qualité
 | But | Commande |
