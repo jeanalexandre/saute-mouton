@@ -4,9 +4,30 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>saute-mouton</title>
+    <script type="module" src="/src/main.ts"></script>
   </head>
   <body>
-    <main id="app"></main>
-    <script type="module" src="/src/main.ts"></script>
+    <main>
+      <div class="stage">
+        <div
+          class="count"
+          data-testid="count"
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+        >
+          0
+        </div>
+      </div>
+      <div class="controls">
+        <button
+          class="increment"
+          data-testid="increment"
+          aria-label="Ajouter un mouton"
+        >
+          +
+        </button>
+      </div>
+    </main>
   </body>
 </html>

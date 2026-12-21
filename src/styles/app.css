@@ -1,0 +1,70 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-content: center;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font);
+}
+
+main {
+  width: 100vw;
+  max-width: 100%;
+}
+
+.stage {
+  position: relative;
+  height: 270px;
+  border-bottom: 12px solid var(--ground);
+}
+
+.count {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  text-align: center;
+  font-size: 96px;
+  line-height: 0.85;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 1000 and above: shrink so the number fits in 360px */
+.count[data-shrunk] {
+  font-size: min(72px, calc(280px / var(--digits)));
+}
+
+.controls {
+  margin-top: 36px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.increment {
+  width: 120px;
+  height: 72px;
+  font-size: 40px;
+  font-weight: 800;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--brand);
+  color: var(--on-brand);
+}
+
+button:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
