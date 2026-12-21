@@ -63,7 +63,7 @@ nginx.conf            service de dist/ et en-têtes
 - Un merge sur `main` déploie.
 - En-têtes de sécurité posés par nginx : `Content-Security-Policy` sans source externe, `X-Content-Type-Options`, `Referrer-Policy`.
 - Aucun secret, aucune variable d'environnement.
-- Le tag de l'image nginx est épinglé par l'issue de socle, après vérification.
+- Images épinglées : `node:26-alpine` (build) et `nginxinc/nginx-unprivileged:1.30.6-alpine3.24` (nginx stable, non root, écoute sur 8080). Tag nginx vérifié sur Docker Hub ; jamais `latest`.
 
 ## Ajouter une dépendance
 - Le dev ajoute seul une bibliothèque de développement de petite surface qui sert l'issue, et le dit dans ses décisions.
