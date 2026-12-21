@@ -7,6 +7,34 @@
     <script type="module" src="/src/main.ts"></script>
   </head>
   <body>
+    <svg
+      width="0"
+      height="0"
+      class="sprites"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <symbol id="sheep" viewBox="0 0 64 48">
+        <rect class="skin" x="19" y="32" width="4" height="14" rx="2" />
+        <rect class="skin" x="26" y="32" width="4" height="14" rx="2" />
+        <rect class="skin" x="37" y="32" width="4" height="14" rx="2" />
+        <rect class="skin" x="44" y="32" width="4" height="14" rx="2" />
+        <circle class="wool" cx="20" cy="24" r="11" />
+        <circle class="wool" cx="44" cy="24" r="11" />
+        <circle class="wool" cx="32" cy="18" r="12" />
+        <circle class="wool" cx="32" cy="28" r="11" />
+        <ellipse class="skin" cx="54" cy="20" rx="7" ry="8" />
+        <ellipse
+          class="skin"
+          cx="48"
+          cy="13"
+          rx="4"
+          ry="2.5"
+          transform="rotate(-25 48 13)"
+        />
+        <circle class="eye" cx="56" cy="18" r="1.5" />
+      </symbol>
+    </svg>
     <main>
       <div class="stage">
         <div
@@ -27,7 +55,9 @@
         >
           +
         </button>
+        <button class="reset" data-testid="reset">Remettre à zéro</button>
       </div>
+      <p class="hint"><kbd>Espace</kbd> ajoute un mouton</p>
     </main>
   </body>
 </html>

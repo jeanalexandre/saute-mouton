@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import indexHtml from '../index.html?raw';
 import appCss from './styles/app.css?inline';
 import tokensCss from './styles/tokens.css?inline';
@@ -33,10 +33,19 @@ describe('Counter screen', () => {
     expect(count.textContent).toBe('20');
   });
 
-  it('names the button "Ajouter un mouton" and has no other button', () => {
-    expect(document.querySelectorAll('button')).toHaveLength(1);
+  it('has the + button named "Ajouter un mouton" and a reset button', () => {
+    expect(document.querySelectorAll('button')).toHaveLength(2);
     expect(document.querySelector('button')?.getAttribute('aria-label')).toBe(
       'Ajouter un mouton',
+    );
+    expect(
+      document.querySelector('[data-testid="reset"]')?.textContent?.trim(),
+    ).toBe('Remettre à zéro');
+  });
+
+  it('shows the keyboard hint under the buttons', () => {
+    expect(document.querySelector('.hint')?.textContent).toBe(
+      'Espace ajoute un mouton',
     );
   });
 
@@ -55,6 +64,114 @@ describe('Counter screen', () => {
     expect(count.textContent).toBe('1000');
     expect(count.hasAttribute('data-shrunk')).toBe(true);
     expect(count.style.getPropertyValue('--digits')).toBe('4');
+  });
+});
+
+const sheepCount = (): number => document.querySelectorAll('.sheep').length;
+const key = (type: string, init: KeyboardEventInit = {}): KeyboardEvent => {
+  const event = new KeyboardEvent(type, {
+    key: ' ',
+    bubbles: true,
+    cancelable: true,
+    ...init,
+  });
+  (document.activeElement ?? document.body).dispatchEvent(event);
+  return event;
+};
+
+describe('sheep', () => {
+  beforeEach(() => vi.useFakeTimers());
+  afterEach(() => vi.useRealTimers());
+
+  it('launches one hidden, non-clickable sheep per increment, removed after 1.8 s', () => {
+    const { button } = setup();
+    button.click();
+    button.click();
+    button.click();
+    expect(sheepCount()).toBe(3);
+    const sheep = document.querySelector('.sheep')!;
+    expect(sheep.getAttribute('aria-hidden')).toBe('true');
+    expect(sheep.querySelector('use')?.getAttribute('href')).toBe('#sheep');
+    vi.advanceTimersByTime(1799);
+    expect(sheepCount()).toBe(3);
+    vi.advanceTimersByTime(1);
+    expect(sheepCount()).toBe(0);
+  });
+
+  it('counts 30 increments in 5 s without waiting, then leaves no sheep', () => {
+    const { count, button } = setup();
+    for (let i = 0; i < 30; i++) {
+      button.click();
+      vi.advanceTimersByTime(166);
+    }
+    expect(count.textContent).toBe('30');
+    vi.advanceTimersByTime(1800);
+    expect(sheepCount()).toBe(0);
+  });
+
+  it('removes the sheep after 0.6 s with reduced motion', () => {
+    vi.stubGlobal('matchMedia', (q: string) => ({
+      matches: q.includes('reduce'),
+    }));
+    const { button } = setup();
+    button.click();
+    vi.advanceTimersByTime(600);
+    expect(sheepCount()).toBe(0);
+    vi.unstubAllGlobals();
+  });
+});
+
+describe('reset', () => {
+  beforeEach(() => vi.useFakeTimers());
+  afterEach(() => vi.useRealTimers());
+
+  it('shows 0 at once and lets sheep in flight finish', () => {
+    const { count, button } = setup();
+    button.click();
+    button.click();
+    document.querySelector<HTMLButtonElement>('[data-testid="reset"]')!.click();
+    expect(count.textContent).toBe('0');
+    expect(count.hasAttribute('data-shrunk')).toBe(false);
+    expect(sheepCount()).toBe(2);
+    vi.advanceTimersByTime(1800);
+    expect(sheepCount()).toBe(0);
+  });
+});
+
+describe('Space key', () => {
+  it('adds one sheep per press, wherever the focus is', () => {
+    const { count } = setup();
+    expect(key('keydown').defaultPrevented).toBe(true);
+    key('keyup');
+    expect(count.textContent).toBe('1');
+  });
+
+  it('does not double-count with + focused and cancels its click', () => {
+    const { count, button } = setup();
+    button.focus();
+    const down = key('keydown');
+    const up = key('keyup');
+    expect(count.textContent).toBe('1');
+    expect(down.defaultPrevented && up.defaultPrevented).toBe(true);
+  });
+
+  it('does not reset when Reset is focused', () => {
+    const { count } = setup();
+    const reset = document.querySelector<HTMLButtonElement>(
+      '[data-testid="reset"]',
+    )!;
+    reset.focus();
+    key('keydown');
+    key('keyup');
+    expect(count.textContent).toBe('1');
+  });
+
+  it('ignores key repeat', () => {
+    const { count } = setup();
+    key('keydown');
+    key('keydown', { repeat: true });
+    key('keydown', { repeat: true });
+    expect(count.textContent).toBe('1');
   });
 });
 

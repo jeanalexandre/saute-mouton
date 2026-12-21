@@ -20,6 +20,7 @@ main {
 .stage {
   position: relative;
   height: 270px;
+  overflow: hidden;
   border-bottom: 12px solid var(--ground);
 }
 
@@ -67,4 +68,115 @@ button {
 button:focus-visible {
   outline: 3px solid var(--ink);
   outline-offset: 3px;
+}
+
+.sprites {
+  position: absolute;
+}
+
+.reset {
+  height: 44px;
+  padding: 0 18px;
+  font-size: 15px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--ink);
+}
+
+.hint {
+  margin: 24px 0 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+kbd {
+  font: inherit;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 1px 6px;
+}
+
+.sheep {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 64px;
+  height: 48px;
+  pointer-events: none;
+  animation: run 1.8s linear forwards;
+}
+
+.sheep svg {
+  display: block;
+  width: 64px;
+  height: 48px;
+  animation: hop 1.8s linear forwards;
+}
+
+.wool {
+  fill: var(--sheep-wool);
+  stroke: var(--sheep-skin);
+  stroke-width: 1.5;
+}
+
+.skin {
+  fill: var(--sheep-skin);
+}
+
+.eye {
+  fill: var(--sheep-wool);
+}
+
+@keyframes run {
+  from {
+    transform: translateX(-70px);
+  }
+  to {
+    transform: translateX(100vw);
+  }
+}
+
+@keyframes hop {
+  0%,
+  22% {
+    transform: translateY(0) rotate(0);
+    animation-timing-function: ease-out;
+  }
+  36% {
+    transform: translateY(-120px) rotate(-14deg);
+  }
+  50% {
+    transform: translateY(-150px) rotate(0);
+    animation-timing-function: ease-in;
+  }
+  64% {
+    transform: translateY(-120px) rotate(14deg);
+  }
+  78%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheep {
+    left: calc(50% - 32px);
+    bottom: 108px;
+    opacity: 0.55;
+    animation: fade 0.6s linear forwards;
+  }
+  .sheep svg {
+    animation: none;
+  }
 }
