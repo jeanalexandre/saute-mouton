@@ -3,6 +3,8 @@
 Compteur de moutons dans une page web : un bouton `+`, un bouton reset, un mouton qui saute par-dessus le compteur à chaque incrément.
 
 ## Cadrage
+- `README.md` : installer, lancer, livrer.
+- `docs/architecture.md` : modules, flux, livraison, décisions qui engagent la suite.
 - `docs/brief.md` : problème, besoins, non-objectifs.
 - `docs/ux.md` : parcours, écran, accessibilité, tokens.
 - `docs/maquettes/` : maquettes HTML de référence.
